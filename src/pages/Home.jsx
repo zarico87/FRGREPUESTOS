@@ -1,9 +1,13 @@
-import { FiArrowRight, FiFacebook, FiInstagram, FiMapPin } from "react-icons/fi";
+import { FiArrowRight, FiFacebook, FiInstagram, FiMapPin, FiClock } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import Seo from "../components/Seo";
 import Button from "../components/Button";
 import Carousel from "../components/Carousel";
 import FrgRedSection from "../components/FrgRedSection";
+
+const HOME_WA_URL = `https://wa.me/5493517368376?text=${encodeURIComponent(
+  "Hola FRGREPUESTOS 👋 Quiero consultar por un repuesto/servicio (atención de lun. a vie. de 9 a 16 hs):\n- Marca, modelo y año:\n- Repuesto o falla/service:\n- Código o foto (si tenés):"
+)}`;
 
 export default function Home() {
   return (
@@ -63,6 +67,9 @@ export default function Home() {
             <div className="mt-9 flex flex-wrap gap-5 text-sm font-bold text-[var(--muted)]">
               <span className="flex items-center gap-2">
                 <FiMapPin /> Mariano Fragueiro 653 · B° Ducasse
+              </span>
+              <span className="flex items-center gap-2">
+                <FiClock /> Lun. a vie. de 9:00 a 16:00 hs
               </span>
               <span>● Atención personalizada</span>
             </div>
@@ -163,30 +170,36 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── CTA WHATSAPP ── */}
+      {/* ── CTA ASESORAMIENTO Y WHATSAPP ── */}
       <section className="container-frg py-20">
         <div className="rounded-[16px] border border-[var(--border)] bg-[var(--frg-navy)] p-8 text-white sm:p-12">
           <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
             <div>
               <span className="text-xs font-black uppercase tracking-[.2em] text-[var(--frg-silver)]">
-                ¿Necesitás asesoramiento?
+                ¿Necesitás asesoramiento o presupuesto?
               </span>
               <h2 className="mt-3 text-3xl font-black">
                 Contanos qué vehículo tenés y qué necesitás.
               </h2>
               <p className="mt-3 max-w-2xl leading-7 text-slate-200">
-                Podés escribirnos por WhatsApp o completar el formulario de contacto y recibir un 15% OFF en mano de obra.
+                Escribinos por WhatsApp o completá el formulario de contacto para recibir un <strong className="text-white">15% OFF de bienvenida en mano de obra</strong> para tu vehículo en nuestro taller articulado con Instrumental Luciano.
+              </p>
+              <p className="mt-2 text-xs text-slate-300">
+                ⏰ <strong>Horario de atención:</strong> Lunes a viernes de 9:00 a 16:00 hs. (Mensajes recibidos fuera de ese horario se responden en el siguiente día hábil).
+              </p>
+              <p className="mt-1 text-xs text-slate-400">
+                ¿Buscás beneficios en repuestos? Conocé en esta misma página el <a href="/#frgred" className="text-white underline font-semibold hover:text-[var(--frg-red)]">Programa FRGRED de referidos</a> (15% OFF en repuestos y 20% OFF en mano de obra al sumar 5 referidos concretados).
               </p>
             </div>
             <a
               id="btn-home-whatsapp"
-              href="https://wa.me/5493517368376?text=Hola!%20Necesito%20consultar%20un%20repuesto."
+              href={HOME_WA_URL}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-[9px] bg-[var(--frg-red)] px-6 py-3 font-black text-white transition hover:-translate-y-0.5 hover:brightness-95"
               onClick={() => console.log("click: home-whatsapp")}
             >
-              <FaWhatsapp size={20} /> WhatsApp
+              <FaWhatsapp size={20} /> Consultar por WhatsApp
             </a>
           </div>
         </div>

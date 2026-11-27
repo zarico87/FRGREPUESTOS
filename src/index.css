@@ -49,6 +49,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -56,6 +58,14 @@ body {
   min-width: 320px;
   background: var(--bg);
   color: var(--text);
+  overflow-x: hidden;
+  max-width: 100%;
+  position: relative;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
 }
 
 * {

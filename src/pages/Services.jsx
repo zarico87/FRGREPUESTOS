@@ -64,8 +64,13 @@ const services = [
 ];
 
 function waUrl(title) {
-  return `https://wa.me/5493517368376?text=Hola!%20Quiero%20consultar%20por%20el%20servicio%3A%20${encodeURIComponent(title)}`;
+  const msg = `Hola FRGREPUESTOS 👋 Necesito asesoramiento o turno/consulta por mi vehículo (lun. a vie. de 9 a 16 hs):\n- Vehículo (marca / modelo / año):\n- Qué está haciendo o qué service necesitás: ${title}`;
+  return `https://wa.me/5493517368376?text=${encodeURIComponent(msg)}`;
 }
+
+const SERVICE_GENERAL_WA_URL = `https://wa.me/5493517368376?text=${encodeURIComponent(
+  "Hola FRGREPUESTOS 👋 Necesito asesoramiento o turno/consulta por mi vehículo (lun. a vie. de 9 a 16 hs):\n- Vehículo (marca / modelo / año):\n- Qué está haciendo o qué service necesitás:"
+)}`;
 
 export default function Services() {
   return (
@@ -82,9 +87,12 @@ export default function Services() {
           <span className={styles.eyebrow}>Servicios</span>
           <h1 className={styles.pageTitle}>Más que repuestos: soluciones</h1>
           <p className={styles.pageSubtitle}>
-            Combinamos repuestos, diagnóstico y experiencia para ayudarte a resolver
-            lo que tu vehículo necesita. Hacé clic en cualquier servicio para consultarnos.
+            Combinamos repuestos, diagnóstico y experiencia con Instrumental Luciano para ayudarte a resolver
+            lo que tu vehículo necesita. Consultanos por WhatsApp para turnos y asesoramiento.
           </p>
+          <div className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-slate-200 bg-white/10 px-3 py-1.5 rounded-lg border border-white/15">
+            <span>⏰ <strong>Horario de atención:</strong> Lunes a viernes de 9:00 a 16:00 hs (mensajes fuera de horario se responden el siguiente día hábil).</span>
+          </div>
         </div>
       </section>
 
@@ -126,12 +134,15 @@ export default function Services() {
         {/* CTA Banner */}
         <div className={styles.ctaBanner}>
           <div className={styles.ctaText}>
-            <h3>¿Necesitás un servicio?</h3>
-            <p>Escribinos por WhatsApp y te respondemos a la brevedad.</p>
+            <h3>¿Necesitás un servicio para tu auto?</h3>
+            <p>Escribinos por WhatsApp y coordinamos tu turno con Instrumental Luciano.</p>
+            <span className="block mt-1 text-xs text-slate-300">
+              ⏰ Atención de lun. a vie. de 9:00 a 16:00 hs (mensajes fuera de horario se responden el siguiente día hábil).
+            </span>
           </div>
           <a
             id="btn-servicios-whatsapp"
-            href="https://wa.me/5493517368376?text=Hola!%20Necesito%20información%20sobre%20sus%20servicios."
+            href={SERVICE_GENERAL_WA_URL}
             target="_blank"
             rel="noreferrer"
             className={styles.ctaBtn}

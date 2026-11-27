@@ -59,7 +59,7 @@ export default function FrgRedSection({ className = "" }) {
   };
 
   const whatsappMessage = encodeURIComponent(
-    "Hola FRGREPUESTOS! 🔥 Quiero sumarme al programa FRGRED y empezar a recomendar a mis contactos para sumar beneficios."
+    "Hola FRGREPUESTOS 👋 Quiero sumarme al programa FRGRED para empezar a sumar mis 5 referidos concretados. Mi nombre es:"
   );
   const whatsappUrl = `https://wa.me/5493517368376?text=${whatsappMessage}`;
 
@@ -178,8 +178,8 @@ export default function FrgRedSection({ className = "" }) {
         {/* ── BENEFITS GRID ── */}
         <div className={styles.benefitsSection}>
           <div className={styles.sectionHeader}>
-            <span className={styles.sectionEyebrow}>Premios para vos</span>
-            <h3 className={styles.sectionTitle}>Tus beneficios exclusivos 🎁</h3>
+            <span className={styles.sectionEyebrow}>Premios al cumplir tus 5 referidos</span>
+            <h3 className={styles.sectionTitle}>Tus beneficios exclusivos FRGRED 🎁</h3>
           </div>
 
           <div className={styles.benefitsGrid}>
@@ -191,11 +191,11 @@ export default function FrgRedSection({ className = "" }) {
               </div>
               <h4 className={styles.benefitHeading}>En Repuestos Automotrices</h4>
               <p className="text-sm text-[var(--muted)] leading-6">
-                Válido para cualquiera de nuestros repuestos y accesorios multimarca de primera calidad.
+                Válido para repuestos y autopartes multimarca al acumular tus 5 referidos que hayan concretado su compra o service.
               </p>
               <div className={styles.benefitConditionBox}>
                 <FiDollarSign className={styles.conditionIcon} />
-                <span>Condición: Pagando en efectivo o transferencia</span>
+                <span>Condición: Pagando en efectivo o transferencia (al cumplir 5 referidos concretados)</span>
               </div>
             </div>
 
@@ -207,11 +207,11 @@ export default function FrgRedSection({ className = "" }) {
               </div>
               <h4 className={styles.benefitHeading}>En Mano de Obra</h4>
               <p className="text-sm text-[var(--muted)] leading-6">
-                Aplicable a servicios y reparaciones especializadas realizadas en nuestro taller articulado con Instrumental Luciano.
+                Aplicable a servicios mecánicos y reparaciones especializadas realizadas en nuestro taller articulado con Instrumental Luciano al acumular tus 5 referidos.
               </p>
               <div className={styles.benefitConditionBox}>
                 <FiTool className={styles.conditionIcon} />
-                <span>Condición: En servicios realizados en el taller</span>
+                <span>Condición: En servicios realizados en el taller (al cumplir 5 referidos concretados)</span>
               </div>
             </div>
           </div>
@@ -220,7 +220,7 @@ export default function FrgRedSection({ className = "" }) {
           <div className={styles.importantCallout}>
             <span className={styles.calloutIcon}>📌</span>
             <div className={styles.calloutText}>
-              <strong>Importante:</strong> El beneficio se activa una vez que tus 5 referidos concretaron su compra o service. <strong>¡No hay límite!</strong> Podés volver a generarlo y acumularlo las veces que quieras.
+              <strong>Diferencia frente a la consulta web individual:</strong> La promo web de bienvenida aplica únicamente a mano de obra en tu primera consulta, mientras que <strong>FRGRED premia tu recomendación continua</strong>: cada 5 personas que compren o realicen un service de tu parte, activás <strong>15% OFF en repuestos (efectivo/transferencia)</strong> y <strong>20% OFF en taller</strong>. ¡Es 100% acumulable y sin límite de veces!
             </div>
           </div>
         </div>

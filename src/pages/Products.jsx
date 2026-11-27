@@ -56,7 +56,8 @@ const products = [
 ];
 
 function waUrl(title) {
-  return `https://wa.me/5493517368376?text=Hola!%20Quiero%20consultar%20por%20${encodeURIComponent(title)}`;
+  const msg = `Hola FRGREPUESTOS 👋 Busco cotización de un repuesto. Te paso los datos:\n- Vehículo (marca / modelo / año):\n- Pieza que necesito: ${title}\n- ¿Retiro en Mariano Fragueiro 653 (B° Ducasse) o envío? (Horario: lun. a vie. de 9 a 16 hs)`;
+  return `https://wa.me/5493517368376?text=${encodeURIComponent(msg)}`;
 }
 
 export default function Products() {
@@ -76,8 +77,11 @@ export default function Products() {
           <h1 className={styles.pageTitle}>Repuestos para cada necesidad</h1>
           <p className={styles.pageSubtitle}>
             Una selección de nuestras principales categorías. Consultanos por marca, modelo, año
-            y motorización — te ayudamos a encontrar la opción adecuada.
+            y motorización — te ayudamos a encontrar la opción adecuada con retiro en local o envíos.
           </p>
+          <div className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-slate-200 bg-white/10 px-3 py-1.5 rounded-lg border border-white/15">
+            <span>⏰ <strong>Horario de atención:</strong> Lunes a viernes de 9:00 a 16:00 hs (mensajes fuera de horario se responden el siguiente día hábil).</span>
+          </div>
         </div>
       </section>
 

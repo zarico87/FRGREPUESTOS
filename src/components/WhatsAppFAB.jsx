@@ -18,8 +18,9 @@ import styles from "./WhatsAppFAB.module.css";
  *  - Tooltip visible en foco de teclado (no solo hover).
  */
 
-const WA_URL =
-  "https://wa.me/5493517368376?text=Hola!%20Necesito%20consultar%20con%20FRGREPUESTOS.";
+const WA_URL = `https://wa.me/5493517368376?text=${encodeURIComponent(
+  "Hola FRGREPUESTOS 👋 Quiero consultar por un repuesto/servicio (atención de lun. a vie. de 9 a 16 hs):\n- Marca, modelo y año:\n- Repuesto o falla/service:\n- Código o foto (si tenés):"
+)}`;
 
 const SCROLL_THRESHOLD = 300; // px antes de mostrar el FAB
 

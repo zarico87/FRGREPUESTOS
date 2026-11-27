@@ -1,11 +1,15 @@
-import { FiFacebook, FiInstagram, FiMapPin, FiMail, FiPhone } from "react-icons/fi";
+import { FiFacebook, FiInstagram, FiMapPin, FiMail, FiPhone, FiClock } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { Link, useNavigate, useLocation } from "react-router-dom";
+
+const WA_COTIZACION_GENERAL = `https://wa.me/5493517368376?text=${encodeURIComponent(
+  "Hola FRGREPUESTOS 👋 Quiero consultar por un repuesto/servicio (atención de lun. a vie. de 9 a 16 hs):\n- Marca, modelo y año:\n- Repuesto o falla/service:\n- Código o foto (si tenés):"
+)}`;
 
 const socials = [
   {
     label: "WhatsApp",
-    href: "https://wa.me/5493517368376",
+    href: WA_COTIZACION_GENERAL,
     img: "/img/logos/logowhatsapp.png",
     icon: <FaWhatsapp />,
   },
@@ -87,6 +91,13 @@ export default function Footer() {
                 <FiPhone className="text-[var(--frg-red)]" />
                 351 736 8376
               </a>
+              <div className="flex items-start gap-2 pt-2 border-t border-[var(--border)]">
+                <FiClock className="mt-0.5 flex-shrink-0 text-[var(--frg-red)]" />
+                <div className="text-xs leading-5">
+                  <strong className="block text-[var(--text)] font-bold">Lunes a viernes de 9:00 a 16:00 hs</strong>
+                  <span className="text-[var(--muted)]">Mensajes recibidos fuera de ese horario se responden en el siguiente día hábil.</span>
+                </div>
+              </div>
             </div>
           </div>
 

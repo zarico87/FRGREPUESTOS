@@ -1,10 +1,14 @@
 import { useState } from "react";
-import { FiAlertCircle, FiCheckCircle, FiFacebook, FiInstagram, FiLoader, FiMapPin, FiSend, FiCreditCard, FiExternalLink } from "react-icons/fi";
+import { FiAlertCircle, FiCheckCircle, FiFacebook, FiInstagram, FiLoader, FiMapPin, FiSend, FiCreditCard, FiExternalLink, FiClock } from "react-icons/fi";
 import { FaWhatsapp, FaMoneyBillWave, FaExchangeAlt } from "react-icons/fa";
 import { MdOutlinePayment } from "react-icons/md";
 import emailjs from "@emailjs/browser";
 import Seo from "../components/Seo";
 import styles from "./Contact.module.css";
+
+const CONTACT_WA_URL = `https://wa.me/5493517368376?text=${encodeURIComponent(
+  "Hola FRGREPUESTOS 👋 Busco cotización de un repuesto. Te paso los datos:\n- Vehículo (marca / modelo / año):\n- Pieza que necesito:\n- ¿Retiro en Mariano Fragueiro 653 (B° Ducasse) o envío? (Horario: lun. a vie. de 9 a 16 hs)"
+)}`;
 
 const initialForm = { nombre: "", email: "", telefono: "", consulta: "" };
 
@@ -88,22 +92,41 @@ export default function Contact() {
         <div className="mx-auto max-w-3xl text-center">
           <span className="text-xs font-black uppercase tracking-[.2em] text-[var(--frg-red)]">Contacto</span>
           <h1 className="mt-3 text-4xl font-black tracking-tight">Hablemos de tu vehículo</h1>
-          <p className="mt-4 leading-7 text-[var(--muted)]">Completá el formulario y recibí un beneficio especial para mano de obra.</p>
+          <p className="mt-4 leading-7 text-[var(--muted)]">
+            Completá el formulario o escribinos por WhatsApp y recibí un <strong>15% OFF de bienvenida en mano de obra</strong> para tu auto en taller.
+          </p>
+          <div className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-[var(--muted)] bg-[var(--surface-2)] border border-[var(--border)] px-3.5 py-1.5 rounded-full">
+            <FiClock className="text-[var(--frg-red)]" />
+            <span><strong>Horario de atención:</strong> Lunes a viernes de 9:00 a 16:00 hs (mensajes fuera de horario se responden el siguiente día hábil).</span>
+          </div>
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[.85fr_1.15fr]">
           <aside className={styles.infoCard}>
             <div>
-              <span className={styles.kicker}>15% OFF</span>
-              <h2>Tu consulta tiene premio</h2>
-              <p>Al completar correctamente el formulario recibís un 15% OFF en mano de obra. El beneficio queda sujeto a las condiciones del servicio.</p>
+              <span className={styles.kicker}>PROMO WEB BIENVENIDA</span>
+              <h2>15% OFF en Mano de Obra</h2>
+              <p>
+                Al completar correctamente el formulario recibís un 15% OFF en mano de obra en taller articulado con Instrumental Luciano.
+              </p>
+              <div className="mt-3 p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-xs text-[var(--muted)]">
+                💡 <strong>¿Buscás descuentos en repuestos?</strong> Sumate a <a href="/#frgred" className="text-[var(--frg-red)] font-bold underline">FRGRED</a>: nuestro programa de referidos otorga 15% OFF en repuestos y 20% OFF en mano de obra al sumar 5 referidos concretados.
+              </div>
             </div>
 
             <div className="space-y-4">
-              <div className={styles.infoLine}><FiMapPin /><span><strong>Dirección</strong><br />Mariano Fragueiro 653 · B° Ducasse<br />Córdoba Capital</span></div>
-              <a className={styles.infoLine} href="https://wa.me/5493517368376" target="_blank" rel="noreferrer"><FaWhatsapp /><span><strong>WhatsApp</strong><br />Escribinos directamente</span></a>
-              <a className={styles.infoLine} href="https://www.instagram.com/frgrepuestos/" target="_blank" rel="noreferrer"><FiInstagram /><span><strong>Instagram</strong><br />@frgrepuestos</span></a>
-              <a className={styles.infoLine} href="https://www.facebook.com/profile.php?id=61562034547817" target="_blank" rel="noreferrer"><FiFacebook /><span><strong>Facebook</strong><br />FRGREPUESTOS</span></a>
+              <div className={styles.infoLine}>
+                <FiClock className="text-[var(--frg-red)] flex-shrink-0" />
+                <span>
+                  <strong>Horario de atención</strong><br />
+                  Lunes a viernes de 9:00 a 16:00 hs<br />
+                  <span className="text-xs text-[var(--muted)]">Mensajes fuera de horario se responden el siguiente día hábil.</span>
+                </span>
+              </div>
+              <div className={styles.infoLine}><FiMapPin className="text-[var(--frg-red)] flex-shrink-0" /><span><strong>Dirección</strong><br />Mariano Fragueiro 653 · B° Ducasse<br />Córdoba Capital</span></div>
+              <a className={styles.infoLine} href={CONTACT_WA_URL} target="_blank" rel="noreferrer"><FaWhatsapp className="text-[var(--frg-red)] flex-shrink-0" /><span><strong>WhatsApp</strong><br />Consultar por cotización o turno</span></a>
+              <a className={styles.infoLine} href="https://www.instagram.com/frgrepuestos/" target="_blank" rel="noreferrer"><FiInstagram className="text-[var(--frg-red)] flex-shrink-0" /><span><strong>Instagram</strong><br />@frgrepuestos</span></a>
+              <a className={styles.infoLine} href="https://www.facebook.com/profile.php?id=61562034547817" target="_blank" rel="noreferrer"><FiFacebook className="text-[var(--frg-red)] flex-shrink-0" /><span><strong>Facebook</strong><br />FRGREPUESTOS</span></a>
             </div>
 
             {/* Formas de pago */}
@@ -194,7 +217,7 @@ export default function Contact() {
 
                 <div className="grid gap-5 sm:grid-cols-3">
                   <label className={styles.field}>
-                    <span>Ingresá nombre</span>
+                    <span>Nombre</span>
                     <input
                       id="nombre"
                       name="nombre"

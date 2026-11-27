@@ -53,8 +53,9 @@ export default function Header({ dark, onToggleTheme }) {
           </span>
         </Link>
 
-        {/* Nav desktop */}
+        {/* Nav desktop & mobile */}
         <nav
+          id="main-nav"
           className={`${styles.nav} ${open ? styles.navOpen : ""}`}
           aria-label="Navegación principal"
         >
@@ -94,8 +95,9 @@ export default function Header({ dark, onToggleTheme }) {
           <button
             className={`${styles.iconButton} ${styles.mobileButton}`}
             onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-label={open ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
             aria-expanded={open}
+            aria-controls="main-nav"
           >
             {open ? <FiX /> : <FiMenu />}
           </button>

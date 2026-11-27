@@ -1,7 +1,11 @@
-import { FiMapPin, FiUsers, FiStar, FiTool, FiShield, FiPhone } from "react-icons/fi";
+import { FiMapPin, FiUsers, FiStar, FiTool, FiShield, FiPhone, FiClock } from "react-icons/fi";
 import Seo from "../components/Seo";
 import styles from "./Nosotros.module.css";
 import FrgRedSection from "../components/FrgRedSection";
+
+const NOSOTROS_WA_URL = `https://wa.me/5493517368376?text=${encodeURIComponent(
+  "Hola FRGREPUESTOS 👋 Quiero consultar por un repuesto/servicio (atención de lun. a vie. de 9 a 16 hs):\n- Marca, modelo y año:\n- Repuesto o falla/service:\n- Código o foto (si tenés):"
+)}`;
 
 const values = [
   {
@@ -49,9 +53,15 @@ export default function Nosotros() {
               necesitás y ayudarte a encontrar la solución correcta para tu vehículo. Sin vueltas,
               con buena onda y experiencia de verdad.
             </p>
-            <div className={styles.heroBadge}>
-              <FiMapPin />
-              Mariano Fragueiro 653 · B° Ducasse · Córdoba Capital
+            <div className="flex flex-wrap gap-2.5 mt-4">
+              <div className={styles.heroBadge}>
+                <FiMapPin />
+                Mariano Fragueiro 653 · B° Ducasse · Córdoba Capital
+              </div>
+              <div className={styles.heroBadge}>
+                <FiClock />
+                Lun. a vie. de 9:00 a 16:00 hs (mensajes fuera de horario se responden el siguiente día hábil)
+              </div>
             </div>
           </div>
 
@@ -164,7 +174,7 @@ export default function Nosotros() {
             </a>
             <a
               id="btn-nosotros-whatsapp"
-              href="https://wa.me/5493517368376"
+              href={NOSOTROS_WA_URL}
               target="_blank"
               rel="noreferrer"
               className={styles.socialBtn}

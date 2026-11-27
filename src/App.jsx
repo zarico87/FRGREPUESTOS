@@ -53,7 +53,7 @@ function ScrollHandler() {
 
 export default function App({ dark, onToggleTheme }) {
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] transition-colors duration-300">
+    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] transition-colors duration-300 overflow-x-hidden w-full relative">
       <Header dark={dark} onToggleTheme={onToggleTheme} />
       <ScrollHandler />
       <main className="flex-1">
