@@ -1,6 +1,6 @@
 import { FiFacebook, FiInstagram, FiMapPin, FiMail, FiPhone } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 
 const socials = [
   {
@@ -32,6 +32,29 @@ const navLinks = [
 ];
 
 export default function Footer() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  /**
+   * Scroll suave a #frgred desde cualquier ruta.
+   * - Si ya estamos en "/": scroll directo con offset de header.
+   * - Si estamos en otra ruta: navega a "/#frgred" y ScrollHandler en App.jsx
+   *   espera a que el elemento aparezca en el DOM para hacer el scroll.
+   */
+  const handleFrgredClick = (e) => {
+    e.preventDefault();
+    if (pathname === "/") {
+      const headerH = document.querySelector("header")?.offsetHeight ?? 64;
+      const el = document.getElementById("frgred");
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - headerH - 8;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    } else {
+      navigate("/#frgred");
+    }
+  };
+
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--surface)]">
       <div className="container-frg py-12">
@@ -73,16 +96,23 @@ export default function Footer() {
             <ul className="space-y-2">
               {navLinks.map((link) => (
                 <li key={link.to}>
-                  <Link
-                    to={link.to}
-                    className={`text-sm font-semibold transition-colors ${
-                      link.highlight
-                        ? "text-[var(--frg-red)] hover:brightness-110 font-black"
-                        : "text-[var(--muted)] hover:text-[var(--frg-red)]"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
+                  {link.highlight ? (
+                    // FRGRED: necesita scroll suave hacia #frgred en Home
+                    <button
+                      type="button"
+                      onClick={handleFrgredClick}
+                      className="text-sm font-black text-[var(--frg-red)] transition hover:brightness-110 bg-transparent border-0 p-0 cursor-pointer"
+                    >
+                      {link.label}
+                    </button>
+                  ) : (
+                    <Link
+                      to={link.to}
+                      className="text-sm font-semibold text-[var(--muted)] transition-colors hover:text-[var(--frg-red)]"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

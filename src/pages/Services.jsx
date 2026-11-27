@@ -1,4 +1,3 @@
-import { FiArrowUpRight } from "react-icons/fi";
 import {
   FiTool, FiZap, FiDroplet, FiActivity,
   FiShield, FiSearch, FiTruck, FiDisc, FiSettings
@@ -64,11 +63,8 @@ const services = [
   },
 ];
 
-function handleServiceClick(title) {
-  window.open(
-    `https://wa.me/5493517368376?text=Hola!%20Quiero%20consultar%20por%20el%20servicio%3A%20${encodeURIComponent(title)}`,
-    "_blank"
-  );
+function waUrl(title) {
+  return `https://wa.me/5493517368376?text=Hola!%20Quiero%20consultar%20por%20el%20servicio%3A%20${encodeURIComponent(title)}`;
 }
 
 export default function Services() {
@@ -101,11 +97,6 @@ export default function Services() {
               id={`service-card-${index}`}
               className={styles.serviceCard}
               style={{ "--delay": `${index * 60}ms` }}
-              onClick={() => handleServiceClick(service.title)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => e.key === "Enter" && handleServiceClick(service.title)}
-              aria-label={`Consultar por ${service.title}`}
             >
               <div className={styles.cardIconWrap}>
                 <span className={styles.cardIcon}>{service.icon}</span>
@@ -115,9 +106,18 @@ export default function Services() {
               <div className={styles.cardBody}>
                 <h2 className={styles.cardTitle}>{service.title}</h2>
                 <p className={styles.cardDesc}>{service.description}</p>
-                <span className={styles.cardCta}>
-                  Consultar <FiArrowUpRight />
-                </span>
+                {/* CTA explícito — único disparador de WhatsApp, evita taps accidentales */}
+                <a
+                  href={waUrl(service.title)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.cardCta}
+                  aria-label={`Consultar por WhatsApp: ${service.title}`}
+                  onClick={() => console.log(`click: service-wa-${service.title}`)}
+                >
+                  <FaWhatsapp className={styles.ctaIcon} />
+                  Consultar
+                </a>
               </div>
             </div>
           ))}

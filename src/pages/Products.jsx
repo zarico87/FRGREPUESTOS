@@ -1,5 +1,3 @@
-import { useState } from "react";
-import { FiArrowUpRight } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import Seo from "../components/Seo";
 import Carousel from "../components/Carousel";
@@ -57,15 +55,11 @@ const products = [
   },
 ];
 
-function handleCardClick(title) {
-  window.open(
-    `https://wa.me/5493517368376?text=Hola!%20Quiero%20consultar%20por%20${encodeURIComponent(title)}`,
-    "_blank"
-  );
+function waUrl(title) {
+  return `https://wa.me/5493517368376?text=Hola!%20Quiero%20consultar%20por%20${encodeURIComponent(title)}`;
 }
 
 export default function Products() {
-  const [hovered, setHovered] = useState(null);
 
   return (
     <>
@@ -96,13 +90,6 @@ export default function Products() {
               id={`product-card-${index}`}
               className={cardStyles.card}
               style={{ "--delay": `${index * 60}ms` }}
-              onClick={() => handleCardClick(product.title)}
-              onMouseEnter={() => setHovered(index)}
-              onMouseLeave={() => setHovered(null)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => e.key === "Enter" && handleCardClick(product.title)}
-              aria-label={`Consultar por ${product.title}`}
             >
               <div className={cardStyles.imageWrap}>
                 <img
@@ -118,9 +105,18 @@ export default function Products() {
               <div className={cardStyles.content}>
                 <h2>{product.title}</h2>
                 <p>{product.description}</p>
-                <span className={cardStyles.detail}>
-                  Consultar por WhatsApp <FiArrowUpRight />
-                </span>
+                {/* CTA explícito — único punto de disparo, evita taps accidentales en mobile */}
+                <a
+                  href={waUrl(product.title)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={cardStyles.ctaLink}
+                  aria-label={`Consultar por WhatsApp: ${product.title}`}
+                  onClick={() => console.log(`click: product-wa-${product.title}`)}
+                >
+                  <FaWhatsapp className={cardStyles.ctaIcon} />
+                  Consultar por WhatsApp
+                </a>
               </div>
             </article>
           ))}

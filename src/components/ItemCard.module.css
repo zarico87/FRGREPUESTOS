@@ -12,18 +12,14 @@
   animation: rise .65s ease both;
   animation-delay: var(--delay, 0ms);
   transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
-  cursor: pointer;
+  /* Sin cursor: pointer — el click va en el <a> CTA, no en la tarjeta entera */
 }
 
+/* Hover visual de la TARJETA (sin ser clickable) */
 .card:hover {
-  transform: translateY(-8px);
-  border-color: color-mix(in srgb, var(--frg-red) 45%, var(--border));
-  box-shadow: 0 28px 60px rgba(5, 61, 90, .18);
-}
-
-.card:focus-visible {
-  outline: 2px solid var(--frg-red);
-  outline-offset: 3px;
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--frg-red) 40%, var(--border));
+  box-shadow: 0 24px 52px rgba(5, 61, 90, .16);
 }
 
 /* Shimmer overlay on hover */
@@ -56,7 +52,7 @@
 }
 
 .card:hover .image {
-  transform: scale(1.07);
+  transform: scale(1.05);
 }
 
 .number {
@@ -112,18 +108,51 @@
   line-height: 1.6;
 }
 
-.detail {
+/* ── CTA Link — único punto de disparo hacia WhatsApp ── */
+.ctaLink {
   display: inline-flex;
   align-items: center;
-  gap: .35rem;
+  gap: .45rem;
+  padding: .52rem .85rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--frg-red);
+  background: color-mix(in srgb, var(--frg-red) 8%, transparent);
   color: var(--frg-red);
   font-size: .82rem;
   font-weight: 900;
-  transition: gap .2s ease;
+  text-decoration: none;
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    transform .15s ease,
+    box-shadow .2s ease;
+  /* Área de toque mínima recomendada en mobile */
+  min-height: 40px;
 }
 
-.card:hover .detail {
-  gap: .55rem;
+.ctaLink:hover {
+  background: var(--frg-red);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(238, 46, 46, .28);
+}
+
+/* Focus ring accesible con teclado */
+.ctaLink:focus-visible {
+  outline: 2px solid var(--frg-red);
+  outline-offset: 3px;
+}
+
+/* Feedback de press / active en mobile */
+.ctaLink:active {
+  transform: scale(.96) translateY(0);
+  box-shadow: none;
+  filter: brightness(.92);
+}
+
+.ctaIcon {
+  font-size: 1rem;
+  flex-shrink: 0;
 }
 
 /* Red accent line on hover */

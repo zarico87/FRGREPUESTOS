@@ -18,16 +18,18 @@ export default function Header({ dark, onToggleTheme }) {
   const handleFrgredClick = (e) => {
     e.preventDefault();
     closeMenu();
-    const scrollToSection = () => {
+
+    if (window.location.pathname === "/") {
+      // Ya estamos en home: scroll directo sin cambiar la URL
+      const headerH = document.querySelector("header")?.offsetHeight ?? 64;
       const el = document.getElementById("frgred");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    };
-    if (window.location.pathname !== "/") {
-      navigate("/");
-      // Espera que la página cargue y luego scrollea
-      setTimeout(scrollToSection, 350);
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - headerH - 8;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
     } else {
-      scrollToSection();
+      // Otra ruta: navega a /#frgred y ScrollHandler se encarga del scroll
+      navigate("/#frgred");
     }
   };
 

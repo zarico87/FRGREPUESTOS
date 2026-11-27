@@ -1,0 +1,174 @@
+/* =============================================
+   FRGREPUESTOS — WHATSAPP FAB
+   ============================================= */
+
+/*
+  Posición y capas:
+  - bottom/right con margen cómodo para no tapar contenido
+  - z-index: 40  →  por debajo del header (z-50) y el menú mobile
+  - Nunca pisa el footer (ocultado vía JS con IntersectionObserver)
+*/
+
+.fab {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 40;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0;                   /* gap se aplica cuando el label se expande */
+  overflow: hidden;
+
+  padding: 0.78rem;
+  border-radius: 50px;
+  background: #25D366;      /* verde WhatsApp oficial — contraste AAA sobre blanco */
+  color: #fff;
+  text-decoration: none;
+
+  box-shadow:
+    0 4px 14px rgba(37, 211, 102, .45),
+    0 1px 3px rgba(0, 0, 0, .18);
+
+  /* Estado inicial: invisible y reducido */
+  opacity: 0;
+  transform: scale(0.55) translateY(12px);
+  pointer-events: none;
+
+  transition:
+    opacity    .3s ease,
+    transform  .3s cubic-bezier(.34, 1.56, .64, 1),
+    background .2s ease,
+    box-shadow .2s ease,
+    gap        .25s ease,
+    padding    .25s ease;
+}
+
+/* Estado visible — disparado por clase JS */
+.fabVisible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+/* Pulse ring — atención sutil sin molestar */
+.fab::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgba(37, 211, 102, .45);
+  animation: fabPulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+/* Pausa la animación cuando el usuario prefiere movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .fab::before { animation: none; }
+  .fab { transition: opacity .2s ease; }
+}
+
+@keyframes fabPulse {
+  0%   { transform: scale(1);   opacity: .7; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+/* ── Hover / Focus desktop ── */
+.fab:hover {
+  background: #1ebe5d;
+  box-shadow:
+    0 8px 28px rgba(37, 211, 102, .5),
+    0 2px 6px rgba(0, 0, 0, .2);
+  gap: .5rem;
+  padding: 0.78rem 1.1rem 0.78rem 0.9rem;
+}
+
+.fab:focus-visible {
+  outline: 3px solid #25D366;
+  outline-offset: 4px;
+  /* ring blanco entre botón y outline para contraste en fondos verdes */
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 5px #25D366;
+}
+
+/* ── Icono ── */
+.fabIcon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* ── Label (tooltip expandible) ── */
+.fabLabel {
+  font-size: .82rem;
+  font-weight: 900;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-width .3s ease,
+    opacity   .2s ease;
+}
+
+.fab:hover .fabLabel,
+.fab:focus-visible .fabLabel {
+  max-width: 120px;
+  opacity: 1;
+}
+
+/* ── Active / press ── */
+.fab:active {
+  transform: scale(.93);
+  box-shadow: 0 2px 8px rgba(37, 211, 102, .35);
+}
+
+/* ══════════════════════════════════════════
+   MOBILE  (≤ 640px)
+   ══════════════════════════════════════════
+   - Icono más pequeño
+   - Margen reducido para pantallas angostas
+   - Tooltip desactivado en mobile (hover = tap, no hay estado intermedio)
+   - bottom extra para evitar la barra de navegación del OS en Safari/Chrome
+*/
+@media (max-width: 640px) {
+  .fab {
+    bottom: 1.1rem;
+    right: 0.9rem;
+    padding: 0.7rem;
+  }
+
+  .fabIcon {
+    font-size: 1.35rem;
+  }
+
+  /* En mobile no expandir label — tap = acción inmediata */
+  .fab:hover {
+    gap: 0;
+    padding: 0.7rem;
+  }
+
+  .fab:hover .fabLabel,
+  .fab:focus-visible .fabLabel {
+    max-width: 0;
+    opacity: 0;
+  }
+}
+
+/* ══════════════════════════════════════════
+   PANTALLAS MUY PEQUEÑAS  (≤ 360px)
+   ══════════════════════════════════════════ */
+@media (max-width: 360px) {
+  .fab {
+    bottom: 0.8rem;
+    right: 0.6rem;
+    padding: 0.6rem;
+  }
+
+  .fabIcon {
+    font-size: 1.2rem;
+  }
+}
+
